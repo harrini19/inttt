@@ -74,6 +74,13 @@ const Task = () => {
             console.log('Error deleting Task', error)
         }
     }
+    const handleAttachmentUploaded = (taskId, attachment) => {
+        setTasks((currentTasks) => currentTasks.map((task) =>
+            task._id === taskId
+                ? { ...task, attachments: [...(task.attachments || []), attachment] }
+                : task
+        ))
+    }
   return (
     <div className="bg-gray-100 p-6">
         <h1 className="text-3xl font-bold">Task management</h1>
@@ -91,7 +98,12 @@ const Task = () => {
         </Card>
         <div className="text-xl font-bold">
             <h2>All Task:{tasks.length}</h2>
-            <TaskList tasks={tasks} onEdit={handleEdit} onDelete={handleDelete}/>
+            <TaskList
+                tasks={tasks}
+                onEdit={handleEdit}
+                onDelete={handleDelete}
+                onAttachmentUploaded={handleAttachmentUploaded}
+            />
         </div>
     </div>
   )

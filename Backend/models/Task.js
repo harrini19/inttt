@@ -19,7 +19,35 @@ const taskSchema = mongoose.Schema(
       type: String,
       enum: ['low', 'medium', 'high'],
       default: 'medium',
-    }
+    },
+    attachments: [
+      {
+        url: {
+          type: String,
+          required: true,
+        },
+        publicId: {
+          type: String,
+          required: true,
+        },
+        format: {
+          type: String,
+          required: true,
+        },
+        bytes: {
+          type: Number,
+          required: true,
+        },
+        originalName: {
+          type: String,
+          required: true,
+        },
+        uploadedAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
   },
   {
     timestamps:true
